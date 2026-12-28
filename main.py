@@ -16,6 +16,23 @@ students = [
 def get_all_students():
     return students
 
+@app.get("/Students/count")
+def no_of_students():
+    count = 0
+    for student in students:
+        count +=1
+    return f"No. of students are {count}"
+
+@app.get("/Students/course")
+def get_student_by_course(course: str | None = None):
+    if course:
+        result = []
+        for student in students:
+            if student.course.lower() == course.lower():
+                result.append(student)
+        return result
+    return "course not found"
+    
 @app.get("/Students/{id}")
 def get_student_by_id(id: int):
     for student in students:
