@@ -8,8 +8,8 @@ def greet():
     return "Hello! this is my first api"
 
 students = [
-    Students(id=1, name="Shreya"),
-    Students(id=4, name="Riya")
+    Students(id=1, name="Shreya", course="BBA", semester = 2, email = "Shreya@gmail.com"),
+    Students(id=4, name="Riya", course="BCA", semester = 4, email="Riya@gmail.com")
 ]
 
 @app.get("/Students")
